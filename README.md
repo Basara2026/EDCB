@@ -6,7 +6,7 @@ Documents are stored in the 'Document' directory.
 Configuration files are stored in the 'ini' directory.
 
 ## このフォークについて
-xtne6fさんのフォーク（xtne6f/EDCB）の work-plus-s-261122 をベースに、
+xtne6fさんのフォーク（xtne6f/EDCB）の work-plus-s をベースに、
 EpgTimer に変更を加えたフォークです。
 
 ## 主な変更点
