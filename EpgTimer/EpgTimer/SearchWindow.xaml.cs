@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Windows;
@@ -116,6 +117,7 @@ namespace EpgTimer
                 EpgSearchKeyInfo key = searchKeyView.GetSearchKey();
                 key.andKey = key.andKey.Substring(key.andKey.StartsWith("^!{999}", StringComparison.Ordinal) ? 7 : 0);
                 List<EpgEventInfo> list;
+                Stopwatch sw = Stopwatch.StartNew();
                 if (Settings.Instance.NgAutoEpgLoadNW)
                 {
                     //EPGデータの遅延更新のため内部キャッシュは利用しない
@@ -126,6 +128,7 @@ namespace EpgTimer
                 {
                     CommonManager.Instance.DB.SearchPg(new List<EpgSearchKeyInfo>() { key }, out list);
                 }
+                sw.Stop();
                 DateTime now = DateTime.UtcNow.AddHours(9);
                 foreach (EpgEventInfo info in list ?? Enumerable.Empty<EpgEventInfo>())
                 {
@@ -141,6 +144,7 @@ namespace EpgTimer
                     }
                 }
 
+                textBlock_result.Text = sw.ElapsedMilliseconds + "ms, " + resultList.Count + (resultList.Count == 1 ? "item" : "items");
                 listView_result.ItemsSource = resultList;
                 RefreshReserve();
                 Sort();
